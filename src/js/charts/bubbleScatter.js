@@ -11,6 +11,7 @@ import { addCompared, MAX_COMPARED, setState } from "../state.js";
 import { tween } from "../motion.js";
 import { hideTooltip, showTooltipOutsidePlot } from "../tooltip.js";
 import { fitToSize } from "./fitToSize.js";
+import { textWidth } from "./textWidth.js";
 
 const MARGIN = { top: 14, right: 28, bottom: 40, left: 58 };
 const TOP_LABELS = 5;   // largest emitters named even over a neighbouring bubble (never over a name)
@@ -92,6 +93,7 @@ export function createBubbleScatter(selector, { countries, world, countriesOf })
   const worldX = plot.append("line").attr("class", "reference-line");
   const worldY = plot.append("line").attr("class", "reference-line");
   const worldLabel = plot.append("text").attr("class", "axis-title").attr("text-anchor", "end").text("World");
+  const quadrantBox = new Map(); // QUADRANTS entry -> its box relative to the anchor
   const quadrants = plot.append("g").selectAll("text").data(QUADRANTS).join("text")
     .attr("class", (q) => `quadrant-label ${q.cls}`)
     .attr("text-anchor", (q) => (q.left ? "start" : "end"))
@@ -216,7 +218,7 @@ export function createBubbleScatter(selector, { countries, world, countriesOf })
       quadrants
         .attr("x", (q) => (q.left ? 6 : innerW - 4))
         .attr("y", (q) => (q.top ? 10 : innerH - 6));
-      const widthOf = new Map(quadrants.nodes().map((n, i) => [QUADRANTS[i], n.getComputedTextLength()]));
+      const widthOf = new Map(quadrants.nodes().map((n, i) => [QUADRANTS[i], textWidth(n, QUADRANTS[i].text)]));
       const rowFits = (top) => d3.sum(QUADRANTS.filter((q) => q.top === top), (q) => widthOf.get(q)) + 24 <= innerW;
       quadrants.attr("display", (q) => (q.cls || rowFits(q.top) ? null : "none"));
     }
@@ -276,10 +278,19 @@ export function createBubbleScatter(selector, { countries, world, countriesOf })
     ];
     // The quadrant names count as placed labels, so country names keep clear of them.
     const boxes = [];
-    quadrants.each(function () {
+    // The box is measured once, relative to the label's anchor: getBBox on every hover forced a
+    // layout each time.
+    quadrants.each(function (q) {
       if (this.getAttribute("display") === "none") return;
-      const b = this.getBBox();
-      boxes.push({ x0: b.x, x1: b.x + b.width, y0: b.y, y1: b.y + b.height });
+      const qx = +this.getAttribute("x");
+      const qy = +this.getAttribute("y");
+      let o = quadrantBox.get(q);
+      if (!o) {
+        const bb = this.getBBox();
+        o = { dx: bb.x - qx, dy: bb.y - qy, w: bb.width, h: bb.height };
+        if (bb.width > 0) quadrantBox.set(q, o);
+      }
+      boxes.push({ x0: qx + o.dx, x1: qx + o.dx + o.w, y0: qy + o.dy, y1: qy + o.dy + o.h });
     });
     const hitsLabel = (box) => boxes.some((b) => b.x0 < box.x1 && box.x0 < b.x1 && b.y0 < box.y1 && box.y0 < b.y1);
     const hitsBubble = (box, self) => points.some((q) => q !== self

@@ -13,6 +13,7 @@ import { comparisonType, setState } from "../state.js";
 import { tween } from "../motion.js";
 import { hideTooltip, showTooltip } from "../tooltip.js";
 import { fitToSize } from "./fitToSize.js";
+import { fitText } from "./textWidth.js";
 
 const MARGIN = { top: 30, right: 8, bottom: 24, left: 4 };
 const GAP = 14;         // between the columns
@@ -208,13 +209,7 @@ export function createChangeBars(selector, { countries, world, countriesOf }) {
       .attr("x", nameW).attr("y", cy).attr("dy", "0.32em")
       .attr("text-anchor", "end")
       .text((d) => `${s.compared.includes(d.key) ? "✓ " : ""}${d.name}`)
-      .each(function () { // shorten to the gutter
-        let text = this.textContent;
-        while (text.length > 3 && this.getComputedTextLength() > nameW) {
-          text = text.slice(0, -1);
-          this.textContent = `${text.trimEnd()}…`;
-        }
-      });
+      .each(function () { fitText(this, this.textContent, nameW, 3); }); // shorten to the gutter
     const valueAt = (sel, scale, value, text) => sel
       .attr("class", labelClass("bar-label"))
       .attr("x", (d) => scale(value(d)) + (value(d) >= 0 ? 3 : -3))

@@ -31,7 +31,7 @@ docs/
   iteration2/               Due 30/11: integration plan, heuristic evaluation, user tests
   presentation/             Checklist, slides/, video/
 prototype/paper-sketches/   Photos of the iteration-1 paper prototype
-scripts/                    Dev-only data builds (Node): build-iso-map.mjs, build-summary.mjs
+scripts/                    Dev-only (Node): build-iso-map.mjs, build-summary.mjs, record-demo.mjs (demo video)
 src/
   index.html                Landing page
   app.html                  The application (Views A, B, C)
@@ -68,6 +68,13 @@ npm install
 npm run build:iso        # data/iso-numeric.json
 npm run build:summary    # data/summary.json
 npm test                 # node --test tests/
+```
+
+Record the demo video again (needs `npx playwright install chromium` and ffmpeg):
+
+```bash
+npm run record:demo              # docs/presentation/video/green-paradox-demo.mp4 + .srt
+npm run record:demo -- --clean   # same video without captions on screen, for a video editor
 ```
 
 The tests need no browser. `viewA.test.mjs` covers the map, Marimekko, emissions, T1-T2, motion

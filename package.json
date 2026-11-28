@@ -6,10 +6,12 @@
   "scripts": {
     "build:iso": "node scripts/build-iso-map.mjs",
     "build:summary": "node scripts/build-summary.mjs",
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "record:demo": "node scripts/record-demo.mjs"
   },
   "devDependencies": {
     "d3": "^7.9.0",
-    "i18n-iso-countries": "7.14.0"
+    "i18n-iso-countries": "7.14.0",
+    "playwright": "1.55.0"
   }
 }

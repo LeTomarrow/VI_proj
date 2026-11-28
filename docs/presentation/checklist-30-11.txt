@@ -40,8 +40,8 @@ Mark [x] when done.
 [ ] Rehearsed: under 10 minutes, both members speak
 
 4. VIDEO
-[ ] Short demo (2-3 min), screen capture with voice or captions
-[ ] Follows T1-T6 in order; readable resolution (1080p)
+[x] Short demo (2:20), screen capture with captions
+[x] Covers T1-T6 along the mantra (World, Asia, Compare); readable resolution (1080p)
 
 5. CODE AND REPOSITORY
 [ ] README: run instructions, structure, AI use, non-original code (no TODO left)

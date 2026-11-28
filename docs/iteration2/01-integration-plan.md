@@ -97,7 +97,7 @@ site has three pages: landing (`index.html`), app (`app.html`), findings (`findi
 | M6 Animations | Done (`motion.js`): year, reorder, map zoom, View C entrance; off under reduced motion |
 | M7 Other continents at country level | Future work |
 | M8 Heuristic evaluation + user tests with SUS | In progress: both heuristic reviews recorded (22 findings; consolidation pending, [02-](02-heuristic-evaluation.md)); user tests done with 4 participants, SUS 70.0 ([03-](03-user-testing.md)) |
-| M9 Website, slides, video | Landing and findings done (read `data/summary.json` and `data/sus-results.json`, not the CSV). Slides and video planned ([checklist](../presentation/checklist-30-11.txt)) |
+| M9 Website, slides, video | Landing and findings done (read `data/summary.json` and `data/sus-results.json`, not the CSV). Video done (`docs/presentation/video/green-paradox-demo.mp4`, 2:20). Slides planned ([checklist](../presentation/checklist-30-11.txt)) |
 
 ## Decision log
 
@@ -211,3 +211,15 @@ replaced them; the *Removed* table keeps what was dropped.
   T4 and *Compare* worked for P4; T5 still needed help. Kept as planned fixes, not done:
   explain "low-carbon = renewables + nuclear" (#20, P2, P4), and the per-person map metric and
   *Change* reading (P2, P4).
+- **Demo video (28/11)**: told as a news story about China (coal plants rising while wind and solar
+  boom) and walked through T1-T6 in Asia, following the mantra (World, Asia, Compare); T4-T5 use
+  Asian countries, not European ones, so the story stays on one continent. Captions instead of
+  voice; numbers checked against the app and the CSV. In T3 the mix chart is ranked by coal and
+  then by low-carbon, with *Play* from 2014, to show China's coal still growing next to its clean power.
+  Recorded by `scripts/record-demo.mjs` (Playwright, a dev dependency like D3 for the tests), so it
+  can be redone after a change; `--clean` gives a version without captions plus an `.srt` for editing. Ends on a summary card, not the findings
+  page, so the SUS results stay in the slides.
+- **Faster hover in View B (28/11)**: each hover redrew every label and read its width right after
+  writing it, which forced a page layout per label (about 60 ms per hover in Asia, visible as lag in
+  the change bars). Widths are now measured once per class and text (`charts/textWidth.js`), and the
+  scatter's quadrant boxes once per label: about 3 ms per hover, same pixels.

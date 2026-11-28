@@ -12,6 +12,7 @@ import { orderByRank } from "../data/countryColumns.js";
 import { coverageLine, hideTooltip, showTooltip } from "../tooltip.js";
 import { fitToSize } from "./fitToSize.js";
 import { hitZones } from "./hitZones.js";
+import { fitText, textWidth } from "./textWidth.js";
 
 const MARGIN = { top: 76, right: 44, bottom: 40, left: 52 }; // top: the continent names (slanted)
 const GAP = 2;          // between columns and between segments
@@ -61,15 +62,6 @@ const fitsLabel = (seg, height, width, rank) => !isMuted(rank, seg.group.key)
 const format = (digits) => d3.format(`,.${digits}f`);
 const formatTwh = (v) => format(v < 10 ? 1 : 0)(v);
 
-// Shortens an SVG text to fit maxWidth, with an ellipsis; the tooltip has the full name.
-function fitText(node, text, maxWidth) {
-  node.textContent = text;
-  let cut = text;
-  while (cut.length > 1 && node.getComputedTextLength() > maxWidth) {
-    cut = cut.slice(0, -1);
-    node.textContent = `${cut.trimEnd()}…`;
-  }
-}
 
 // The whole column, in legend order, with the source under the pointer in bold.
 // Ranked by sources (Fossil, Coal...): those rows are bold, with their sum when there are several.
@@ -469,7 +461,7 @@ export function createMarimekko(selector) {
       // shown (similar values sit at the same height); the tooltip has every value.
       .each(function (d) {
         this.textContent = formatTwh(d.value);
-        const half = this.getComputedTextLength() / 2;
+        const half = textWidth(this, this.textContent) / 2;
         const center = d.x0 + columnWidth / 2;
         const top = yBar(d.value) - 4;
         const clear = center - half > lastValue.right + 3 || Math.abs(top - lastValue.top) > 12;

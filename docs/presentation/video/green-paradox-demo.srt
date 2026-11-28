@@ -1,0 +1,93 @@
+1
+00:00:14,184 --> 00:00:15,412
+Green Paradox explores 40 years of electricity data from Our World in Data
+
+2
+00:00:17,614 --> 00:00:21,418
+[T1] Starting from the overview, which continent emits the most CO₂e from electricity?
+
+3
+00:00:21,418 --> 00:00:24,021
+[T1] Asia emitted about 10,300 Mt in 2024, more than all the other continents together
+
+4
+00:00:24,021 --> 00:00:31,865
+[T1] And who cut its carbon intensity the most since 2000?
+
+5
+00:00:31,865 --> 00:00:36,513
+[T1] Oceania cut the most, −210 g/kWh, while Asia cut only −56
+
+6
+00:00:36,513 --> 00:00:39,115
+[T2] What is each continent's electricity made of?
+
+7
+00:00:39,115 --> 00:00:41,705
+[T2] Asia makes about half of its electricity from coal (49%), while Europe makes over 60% low-carbon
+
+8
+00:00:41,705 --> 00:00:46,830
+Now we zoom into Asia, country by country
+
+9
+00:00:46,830 --> 00:00:49,936
+[T3] Which countries gained renewables since 2000, and what happened to their CO₂e?
+
+10
+00:00:49,936 --> 00:00:52,939
+[T3] China gained 17 pp of renewables, yet its CO₂e rose 427%
+
+11
+00:00:52,939 --> 00:00:58,866
+[T3] Ranking the mix chart by coal, China dwarfs the rest of Asia
+
+12
+00:00:58,866 --> 00:01:07,911
+[T3] From 2014, Play shows how it grew
+
+13
+00:01:07,911 --> 00:01:14,424
+[T3] China's coal power: 4,203 to 5,828 TWh, +39% in ten years
+
+14
+00:01:14,424 --> 00:01:21,533
+[T3] Its low-carbon power grew faster, 1,422 to 3,850 TWh, and still trails coal
+
+15
+00:01:21,533 --> 00:01:30,273
+[T4] Filtering and brushing finds the dirty grids with high CO₂e per person
+
+16
+00:01:30,273 --> 00:01:34,436
+[T4] and every chart now shows only that group
+
+17
+00:01:34,436 --> 00:01:48,588
+[T5] Then we pick China, India and Japan to compare
+
+18
+00:01:48,588 --> 00:01:54,946
+[T5] They sit side by side, against Asia as a whole
+
+19
+00:01:54,946 --> 00:01:58,321
+[T5] China is cleaner than Asia as a whole (38% low-carbon), while India and Japan are dirtier
+
+20
+00:01:58,321 --> 00:02:04,285
+[T6] So why did China's CO₂e change? 
+orange shows more electricity, blue a cleaner mix
+
+21
+00:02:04,285 --> 00:02:08,054
+[T6] Mostly because it made more electricity, as demand grew faster than clean power
+
+22
+00:02:08,054 --> 00:02:13,891
+And what about 2025, the year of the headlines?
+
+23
+00:02:13,891 --> 00:02:17,693
+In 2025 China's CO₂e from electricity fell 0.8%, its first fall since 2015
+clean power covered all the new demand, so fossil power fell
