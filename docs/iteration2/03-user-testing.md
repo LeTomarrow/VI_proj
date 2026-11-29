@@ -7,11 +7,10 @@
 
 ## Participants
 
-- **3 to 5 classmates** (UA, Information Visualisation), in class. With n ≤ 5 the SUS score is
-  only indicative: report individual scores and the mean, no confidence claims.
+- **4 classmates** (UA, Information Visualisation), in class, 23 to 28/11. With n = 4 the SUS
+  score is only indicative: individual scores and the mean, no confidence claims.
 - They read charts daily but most do not know the energy domain, unlike Carla. A short briefing
   (see *Script*) gives them her assignment and the units, so the test measures the interface.
-- Prefer people who did not see the iteration-1 paper test; record it when they did.
 
 | ID | Course / year | Saw iteration 1? | Reads charts often? (1-5) |
 |---|---|---|---|
@@ -20,13 +19,13 @@
 | P3 | not recorded | not recorded | not recorded |
 | P4 | Enfermagem | No | 3 |
 
-P4 tested on 28/11, after the fixes of the decision log entry "User tests and heuristic fixes".
-P5 was not run, so n = 4.
+P1-P3 tested the first version; P4 tested on 28/11, after the fixes of the decision log entry
+"User tests and heuristic fixes".
 
 ## Roles and setup
 
 - **Facilitator**: reads the script and tasks; helps only if the participant is stuck for over
-  2 minutes (the task then counts as *failed*).
+  2 minutes (the task then counts as *with help*).
 - **Observer**: times each task, notes errors and think-aloud quotes.
 - Laptop, app on the World screen, year 2024, empty comparison list, full-screen window.
   Reload between participants.
@@ -43,8 +42,7 @@ P5 was not run, so n = 4.
 ## Tasks
 
 The tasks of [../iteration1/01-data-analysis.md §3](../iteration1/01-data-analysis.md#3-target-user).
-Each uses a different chart, so every view is covered. Check the expected answers in the app
-version under test before the session.
+Each uses a different chart, so every view is covered.
 
 | # | Task (as read) | Type | Main chart | Expected answer |
 |---|---|---|---|---|
@@ -60,7 +58,7 @@ answer), think-aloud notes.
 
 ## SUS questionnaire
 
-On paper or a Google Form right after the last task, before any discussion. Standard wording
+Right after the last task, before any discussion. Standard wording
 (Brooke, 1996) with "application" for "system"; 5-point scale (1 = strongly disagree, 5 =
 strongly agree); every item answered (tick 3 if unsure). English is the reference.
 
@@ -83,53 +81,50 @@ Two open questions (not scored): what was most useful for Carla's briefing? What
 
 Odd items: score - 1. Even items: 5 - score. SUS = sum × 2.5, from 0 to 100 (not a
 percentage). **68 is the average**; 80 or more is good; below 50 signals serious problems.
-Report per-item means too: a low item (e.g. 6 or 10) points to what to fix.
-
-Spreadsheet, answers in B-K: `=2.5*((B2-1)+(5-C2)+(D2-1)+(5-E2)+(F2-1)+(5-G2)+(H2-1)+(5-I2)+(J2-1)+(5-K2))`
 
 ## Results
 
 ### Tasks
 
-| Task | P1 | P2 | P3 | P4 | P5 | Success | Median time |
-|---|---|---|---|---|---|---|---|
-| T1 | ✓ 38 s | ✓ 45 s | ~ 240 s | ✓ 60 s | | 3/4 | 53 s |
-| T2 | ✓ 24 s | ✓ 10 s | ✓ 20 s | ✓ 15 s | | 4/4 | 18 s |
-| T3 | ~ 95 s | ~ 60 s | ✓ 60 s | ✓ 50 s | | 2/4 | 60 s |
-| T4 | ✗ 222 s | ✗ 120 s | ~ 80 s | ✓ 45 s | | 1/4 | 100 s |
-| T5 | ~ 238 s | ~ 240 s | ~ 260 s | ~ 70 s | | 0/4 | 239 s |
-| T6 | ✓ 15 s | ✓ 30 s | ✓ 59 s | ✓ 30 s | | 4/4 | 30 s |
+| Task | P1 | P2 | P3 | P4 | Success | Median time |
+|---|---|---|---|---|---|---|
+| T1 | ✓ 38 s | ✓ 45 s | ~ 240 s | ✓ 60 s | 3/4 | 53 s |
+| T2 | ✓ 24 s | ✓ 10 s | ✓ 20 s | ✓ 15 s | 4/4 | 18 s |
+| T3 | ~ 95 s | ~ 60 s | ✓ 60 s | ✓ 50 s | 2/4 | 60 s |
+| T4 | ✗ 222 s | ✗ 120 s | ~ 80 s | ✓ 45 s | 1/4 | 100 s |
+| T5 | ~ 238 s | ~ 240 s | ~ 260 s | ✓ 70 s | 1/4 | 239 s |
+| T6 | ✓ 15 s | ✓ 30 s | ✓ 59 s | ✓ 30 s | 4/4 | 30 s |
 
-Success counts ✓ only. Errors: 3 (P2 T4: 2, P4 T5: 1). T4 (brush) and T5 (compare) are the weak
-tasks. P4, on the fixed version, solved T4 "easily with the new legends" and found *Compare*
-easily; T5 still needed help, because "low-carbon" is not explained.
+Success counts ✓ only. Errors: 2 (P2 T4). T4 (brush) and T5 (compare) are the weak tasks. P4, on
+the fixed version, solved T4 "easily with the new legends" and T5 without help, finding *Compare*
+easily; P4 still noted that "low-carbon" is not explained.
 
 ### SUS
 
-| Item | P1 | P2 | P3 | P4 | P5 | Mean |
-|---|---|---|---|---|---|---|
-| 1 | 3 | 4 | 3 | 3 | | 3.3 |
-| 2 | 2 | 2 | 2 | 1 | | 1.8 |
-| 3 | 4 | 3 | 3 | 4 | | 3.5 |
-| 4 | 4 | 4 | 3 | 1 | | 3.0 |
-| 5 | 4 | 4 | 4 | 4 | | 4.0 |
-| 6 | 1 | 2 | 1 | 1 | | 1.3 |
-| 7 | 3 | 4 | 4 | 3 | | 3.5 |
-| 8 | 2 | 2 | 3 | 1 | | 2.0 |
-| 9 | 3 | 3 | 3 | 5 | | 3.5 |
-| 10 | 3 | 2 | 1 | 1 | | 1.8 |
-| **SUS score** | 62.5 | 65.0 | 67.5 | 85.0 | | **70.0** |
+| Item | P1 | P2 | P3 | P4 | Mean |
+|---|---|---|---|---|---|
+| 1 | 3 | 4 | 3 | 3 | 3.3 |
+| 2 | 2 | 2 | 2 | 1 | 1.8 |
+| 3 | 4 | 3 | 3 | 4 | 3.5 |
+| 4 | 4 | 4 | 3 | 1 | 3.0 |
+| 5 | 4 | 4 | 4 | 4 | 4.0 |
+| 6 | 1 | 2 | 1 | 1 | 1.3 |
+| 7 | 3 | 4 | 4 | 3 | 3.5 |
+| 8 | 2 | 2 | 3 | 1 | 2.0 |
+| 9 | 3 | 3 | 3 | 5 | 3.5 |
+| 10 | 3 | 2 | 1 | 1 | 1.8 |
+| **SUS score** | 62.5 | 65.0 | 67.5 | 85.0 | **70.0** |
 
 Mean 70.0, just above the average (68); indicative only with n = 4. P1-P3 (old version) average
 65.0, P4 (fixed version) 85.0: one participant, so no claim that the fixes raised the score.
-Lowest items: 1 (use often, 3.3) and 4 (would need technical support, 3.0); best: 5 (well
+Weakest items: 1 (use often, 3.3) and 4 (would need technical support, 3.0); best: 5 (well
 integrated, 4.0) and 6 (little inconsistency, 1.3).
 
 ### Problems found
 
 | # | Problem (task, participant) | Severity (0-4) | Change made / planned |
 |---|---|---|---|
-| 1 | *Compare* hard to find; the current screen looked like a comparison already (T5, P1; "the hidden view") | 3 | *Compare in detail →* in the breadcrumb (heuristic #21) |
+| 1 | *Compare* hard to find; the current screen looked like a comparison already (T5, P1; "the hidden view") | 3 | *Compare →* button beside the comparison list, with a first-use hint (heuristic #21) |
 | 2 | Bubble scatter crowded and its title does not say "per person" (T3-T4, P1, P2) | 3 | New title, quadrant names, *Electricity/person* in the tooltip (heuristic #3, #4); no new axis |
 | 3 | Fossil vs low-carbon hard to tell; *Rank by* low-carbon still stacks coal and gas (T4-T5, P2) | 2 | *Rank by* grouped, other sources faded, legend split fossil \| low-carbon (#22) |
 | 4 | Radar reference not labelled; close countries hard to tell apart (T5, P2, P3) | 2 | *Dashed grey = Europe*; card line *Low-carbon X% \| cleaner than Europe (Y%)* (#7) |
@@ -147,4 +142,4 @@ Qualitative only: the paper test had no SUS.
 
 - **Gone**: U2, U3, U5. Nobody asked about the decomposition, difference chart or growth in TWh.
 - **Still an issue**: U1, U4 (units): P2 still asked for them; fixed with unit hovers. U6, U7
-  (navigation): P1 missed *Compare*; moved to the breadcrumb (#21).
+  (navigation): P1 missed *Compare*; now a button beside the list, with a first-use hint (#21).

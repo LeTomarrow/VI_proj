@@ -10,7 +10,6 @@ growth of low-carbon electricity reduced emissions from electricity, and whether
 came from demand or from the mix. Persona and tasks: [`docs/iteration1/01-data-analysis.md`](docs/iteration1/01-data-analysis.md).
 
 - Plan, status, removed ideas and decisions: [`docs/iteration2/01-integration-plan.md`](docs/iteration2/01-integration-plan.md)
-- Delivery checklist (30/11): [`docs/presentation/checklist-30-11.txt`](docs/presentation/checklist-30-11.txt)
 - Delivery file name: `TP?-GreenParadox-118741+119586` (`?` = class number)
 
 **Group:** Paulo Cunha (118741), Tomás Gameiro (119586).
@@ -29,7 +28,7 @@ docs/
   iteration1/               Due 26/10: data analysis, visualisation choices, paper test,
                             concepts.md (study notes, in Portuguese), low-fi-prototype/
   iteration2/               Due 30/11: integration plan, heuristic evaluation, user tests
-  presentation/             Checklist, slides/, video/
+  presentation/             slides/, video/
 prototype/paper-sketches/   Photos of the iteration-1 paper prototype
 scripts/                    Dev-only (Node): build-iso-map.mjs, build-summary.mjs, record-demo.mjs (demo video)
 src/
@@ -91,9 +90,8 @@ The students chose the theme, persona, tasks and designs and are responsible for
 
 | Tool | Used for | Contribution |
 |---|---|---|
-| Claude Code (Anthropic) | Reviewing docs against the brief, drafting and editing docs, writing and refactoring chart code, checking palettes for colour blindness | Students reviewed, tested in the browser and changed the code and text; decisions are in the decision log |
-
-> TODO before delivery: add any other tool used (e.g. ChatGPT, Copilot) and for what.
+| Claude Code (Anthropic) | Reviewing docs against the brief, drafting and editing docs, writing and refactoring chart code, checking palettes for colour blindness, recording the demo video (`scripts/record-demo.mjs`) | Students reviewed, tested in the browser and changed the code and text; decisions are in the decision log |
+| ChatGPT Codex (OpenAI) | Writing and refactoring chart code, drafting docs | Same: reviewed, tested and changed by the students |
 
 ## Non-original code and libraries
 

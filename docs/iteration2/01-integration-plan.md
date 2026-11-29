@@ -45,7 +45,8 @@ site has three pages: landing (`index.html`), app (`app.html`), findings (`findi
 ### Linking and navigation
 
 - **Hover** highlights an entity in every chart. **Click** opens the pop-up (U7).
-- **Comparison list**: chips in the sticky filter bar; *Compare* opens View C. World keeps only
+- **Comparison list**: chips in the sticky filter bar; the *Compare →* button beside them opens View C (a
+  first-use hint explains it, with *Don't show again*). World keeps only
   continents; a continent keeps only its countries; View C and the way back keep the list.
 - **Brush** (scatter only) highlights the group in every View B chart; *+ Compare* adds it,
   largest emitters first, up to 5. The brush and the comparison are independent: while both
@@ -96,8 +97,8 @@ site has three pages: landing (`index.html`), app (`app.html`), findings (`findi
 | M5 Labels and units | Done for A, B and C |
 | M6 Animations | Done (`motion.js`): year, reorder, map zoom, View C entrance; off under reduced motion |
 | M7 Other continents at country level | Future work |
-| M8 Heuristic evaluation + user tests with SUS | In progress: both heuristic reviews recorded (22 findings; consolidation pending, [02-](02-heuristic-evaluation.md)); user tests done with 4 participants, SUS 70.0 ([03-](03-user-testing.md)) |
-| M9 Website, slides, video | Landing and findings done (read `data/summary.json` and `data/sus-results.json`, not the CSV). Video done (`docs/presentation/video/green-paradox-demo.mp4`, 2:20). Slides planned ([checklist](../presentation/checklist-30-11.txt)) |
+| M8 Heuristic evaluation + user tests with SUS | Done: 22 findings, 21 distinct after merging ([02-](02-heuristic-evaluation.md)); user tests with 4 participants, SUS 70.0 ([03-](03-user-testing.md)) |
+| M9 Website, slides, video | Landing and findings done (read `data/summary.json` and `data/sus-results.json`, not the CSV). Video done (`docs/presentation/video/green-paradox-demo.mp4`, 2:20). Slides done (Canva) |
 
 ## Decision log
 
@@ -184,11 +185,9 @@ replaced them; the *Removed* table keeps what was dropped.
   overlapping names, focus rings, one column below 900 px, one `MAX_COMPARED`, a non-empty View C
   range from 1985. Kept on purpose: *Range average*, the Globe switch, the full *Rank by* list,
   View C's mix column.
-- **Short docs (25/11)**: docs rewritten shorter, without em- or en-dashes; stub READMEs now
-  describe what the folders hold.
 - **User tests and heuristic fixes (28/11)**: SUS 65.0 (n = 3); one line per change, with the
   finding (#, heuristic evaluation) or participant (P) it answers:
-  - Compare in the breadcrumb as *Compare in detail →* (#21, P1).
+  - Compare in the breadcrumb as *Compare in detail →* (#21, P1); later a button, see *Compare button*.
   - Scatter: plain title, quadrant names, legend, per-person tooltip, smaller bubbles (#3, #4, #19, P1, P2).
   - Every reading line puts the mark or action in bold (#5, P2).
   - Marimekko: *Rank by* grouped, other sources faded, legend fossil | low-carbon, segment names (#22, P1, P2).
@@ -208,18 +207,16 @@ replaced them; the *Removed* table keeps what was dropped.
   - Emissions line says the totals are read there, not on the map (#2).
   - Not changed: a use-per-person axis and a scatter zoom would redo the chart (#3, #4 stay mitigated).
 - **Fourth user test (28/11)**: P4 tested the fixed version, so n = 4 and SUS 70.0 (P4: 85.0).
-  T4 and *Compare* worked for P4; T5 still needed help. Kept as planned fixes, not done:
+  T4, T5 and *Compare* worked for P4. Kept as planned fixes, not done:
   explain "low-carbon = renewables + nuclear" (#20, P2, P4), and the per-person map metric and
   *Change* reading (P2, P4).
-- **Demo video (28/11)**: told as a news story about China (coal plants rising while wind and solar
-  boom) and walked through T1-T6 in Asia, following the mantra (World, Asia, Compare); T4-T5 use
-  Asian countries, not European ones, so the story stays on one continent. Captions instead of
-  voice; numbers checked against the app and the CSV. In T3 the mix chart is ranked by coal and
-  then by low-carbon, with *Play* from 2014, to show China's coal still growing next to its clean power.
-  Recorded by `scripts/record-demo.mjs` (Playwright, a dev dependency like D3 for the tests), so it
-  can be redone after a change; `--clean` gives a version without captions plus an `.srt` for editing. Ends on a summary card, not the findings
-  page, so the SUS results stay in the slides.
-- **Faster hover in View B (28/11)**: each hover redrew every label and read its width right after
-  writing it, which forced a page layout per label (about 60 ms per hover in Asia, visible as lag in
-  the change bars). Widths are now measured once per class and text (`charts/textWidth.js`), and the
-  scatter's quadrant boxes once per label: about 3 ms per hover, same pixels.
+- **Compare button (28/11)**: *Compare in detail →* in the breadcrumb was still easy to miss, so
+  View C opens from a *Compare →* button beside the comparison list, shown once something is
+  selected. A first-use hint explains it (*Got it*, *Don't show again*, kept in `localStorage`);
+  the breadcrumb stays for the way back (#21). Not tested with users: P4 saw the breadcrumb version.
+- **Demo video (28/11)**: a news story about China (coal plants rising while wind and solar boom),
+  T1-T6 in Asia along the mantra, so the story stays on one continent. Captions instead of voice;
+  numbers checked against the app and the CSV. Recorded by `scripts/record-demo.mjs` (Playwright,
+  dev only), so it can be redone after a change.
+- **Faster hover in View B (28/11)**: label widths are measured once per class and text
+  (`charts/textWidth.js`), not on every hover: about 60 ms to 3 ms per hover in Asia.

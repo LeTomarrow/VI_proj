@@ -21,8 +21,6 @@
      noting every problem with the heuristic it breaks, the screen and a screenshot.
 - **Severity** (Nielsen): 0 not a problem · 1 cosmetic · 2 minor · 3 major (fix before
   delivery) · 4 catastrophic (must fix).
-- **Review status**: E1 and E2's findings and severity ratings are recorded. Lists merged:
-  only #3 and #19 are the same problem (marked *E1, E2*), agreed at severity 3.
 - **App version evaluated**: commit `ca4ac1d` (`ca4ac1deb5e2823b31396d7f093a7e0b86171ca8`), the same for both evaluators.
 
 ## The heuristics
@@ -66,7 +64,7 @@ One row per reported problem. *Found by*: E1, E2 or both.
 | 18 | H1 B5 Information coding | Compare: Why did CO₂e change? | The label “Different way of making it” does not identify the effect of changing the electricity mix or carbon intensity. Its meaning depends on prior knowledge of the decomposition. | E2 | 2 | Proposed: use “Electricity mix effect” and explain that it measures the emissions change associated with a change in carbon intensity. |
 | 19 | H4 B7 Orientation and help | Continent: bubble scatter | The chart does not provide enough guidance to distinguish total emissions, emissions per person and carbon intensity when identifying more polluting countries. Same problem as #3 | E1, E2 | 3 | Quadrant names say grid vs per person; legend for area and colour |
 | 20 | H6 E16 Consistency | World/Continent: map and scatter; Compare: clean-growth chart | Green represents renewable share in the map and scatter, while blue represents low-carbon generation in the growth chart. The difference between renewables and low-carbon generation is not explicit enough to prevent interpreting these as the same measure with inconsistent colours. | E2 | 2 | Proposed: state “Low-carbon = renewables + nuclear” and distinguish share from generation growth in the labels. Retain the blue/red change encoding. |
-| 21 | H8 E1 Prompting | Continent: entry to Compare view | The “Compare →” navigation button is difficult to notice, making the additional comparison charts difficult to discover. | E2 | 3 | *Compare in detail →* in the breadcrumb, after the current level |
+| 21 | H8 E1 Prompting | Continent: entry to Compare view | The “Compare →” navigation button is difficult to notice, making the additional comparison charts difficult to discover. | E2 | 3 | *Compare →* button beside the comparison list, shown once something is selected, with a dismissable first-use hint |
 | 22 | H8 E1 Prompting | World/Continent: Marimekko legend | Source labels in the legend are interactive, but their filtering action is not clearly signalled. Separate filter controls provide an alternative route. | E2 | 1 | Legend split into fossil and low-carbon sources; *Rank by* grouped the same way |
 
 #12-16 were found in the free pass (step 1 of the procedure), not while running a task, so
@@ -100,7 +98,7 @@ work. Each fix gets a line in the decision log of
 [01-integration-plan.md](01-integration-plan.md).
 
 - **#12-16** (brush and comparison): fixed; decision log entry "Brush with a comparison".
-- **#21** (3): fixed, Compare in the breadcrumb (also P1 and P2 in the user tests, T5).
+- **#21** (3): fixed, *Compare →* button with a first-use hint (also P1 and P2 in the user tests, T5).
 - **#2, #3, #4** (3): mitigated with small changes; a new use axis or a scatter zoom would redo
   the chart close to delivery, so they stay as future work.
 - **#19** (3, same as #3): mitigated with #3.
